@@ -1,0 +1,9 @@
+{
+  "name": "bahasakita/app",
+  "description": "Ruang belajar yang menyesuaikan kebutuhan siswa",
+  "type": "project",
+  "require": {"php": "^8.2", "ext-pdo": "*", "ext-pdo_pgsql": "*", "ext-mbstring": "*"},
+  "require-dev": {"phpunit/phpunit": "^10.5"},
+  "autoload": {"psr-4": {"BahasaKita\\": "src/"}},
+  "scripts": {"test": "phpunit"}
+}

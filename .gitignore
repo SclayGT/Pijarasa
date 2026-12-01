@@ -1,0 +1,14 @@
+/.env
+/.env.local
+/vendor/
+/node_modules/
+/var/
+/.phpunit.cache/
+/.vercel/
+/.env.*
+!/.env.example
+
+/reports/
+*.dump
+*.log
+*.zip

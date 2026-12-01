@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.*
+.vercel
+*.dump
+*.zip
+*.log
+var
+vendor
+node_modules
+.phpunit.cache
+reports
+.git
