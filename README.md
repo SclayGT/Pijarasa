@@ -68,7 +68,25 @@ Buka [https://pijarasa.vercel.app](https://pijarasa.vercel.app) melalui browser.
 | Siswa | [/masuk-siswa](https://pijarasa.vercel.app/masuk-siswa) | Kode kelas dan PIN siswa. |
 | Orang tua | [/masuk](https://pijarasa.vercel.app/masuk) | Email dan kata sandi orang tua. |
 
-Akses guru dibuka langsung melalui `/guru`. Tombol masuk guru tidak ditampilkan pada halaman depan. Kredensial akun tidak dicantumkan dalam repositori publik; hubungi pengelola atau guru untuk memperoleh akses.
+Akses guru dibuka langsung melalui `/guru`. Tombol masuk guru tidak ditampilkan pada halaman depan. Akun demo website tersedia pada tabel berikut. Untuk akun pribadi, hubungi pengelola atau guru.
+
+### Akun Demo untuk Login
+
+Gunakan akun berikut untuk mencoba [website Pijarasa](https://pijarasa.vercel.app). Guru dan orang tua masuk dengan **email dan kata sandi**. Siswa masuk dengan **kode kelas dan PIN empat digit**; siswa tidak perlu memasukkan email.
+
+| Akun demo | Halaman masuk | Email / kode kelas | Kata sandi / PIN |
+| --- | --- | --- | --- |
+| Guru | [/guru](https://pijarasa.vercel.app/guru) | `guru@pijarasa.local` | `Pijarasa-Guru-9c901dec8a!` |
+| Orang tua | [/masuk](https://pijarasa.vercel.app/masuk) | `ortu@pijarasa.local` | `Pijarasa-Ortu-c0933c303e!` |
+| Siswa SD | [/masuk-siswa](https://pijarasa.vercel.app/masuk-siswa) | `PIJARASA` | `0737` |
+| Siswa SMP | [/masuk-siswa](https://pijarasa.vercel.app/masuk-siswa) | `PIJARSMP` | `4779` |
+| Siswa SMA | [/masuk-siswa](https://pijarasa.vercel.app/masuk-siswa) | `PIJARSMA` | `2328` |
+
+Masukkan PIN sebagai empat digit lengkap, termasuk angka nol di depan jika ada. Akun orang tua demo sudah ditautkan ke ketiga siswa demo, dan kelas SD/SMP/SMA dikelola oleh akun guru demo yang sama.
+
+Akun ini dibagikan untuk demonstrasi. Aktivitas dan perubahan melalui akun demo dapat dilihat pengguna demo lain; gunakan data contoh dan akun pribadi untuk penggunaan sesungguhnya.
+
+**Untuk instalasi lokal baru:** peluncur membuat kata sandi dan PIN sendiri. Gunakan kredensial dalam `var/AKUN-LOKAL.md` di komputer tersebut; kredensial lokal belum tentu sama dengan tabel akun website di atas. Peluncuran ulang mempertahankan kredensial yang sudah dibuat.
 
 ### Untuk Guru
 
@@ -143,7 +161,7 @@ Peluncur menyiapkan database pada `var/local-db`, konfigurasi pada `.env.local`,
 
 Aplikasi telah diterbitkan di **Vercel**, dengan database **Supabase PostgreSQL** dan sesi login yang tersimpan di database. Halaman depan, aset maskot, login guru dan orang tua, serta login siswa SD/SMP/SMA telah diuji pada deployment produksi.
 
-Konfigurasi produksi menggunakan `APP_ENV`, `APP_KEY`, `APP_URL`, `DATABASE_URL`, `SESSION_DRIVER=database`, dan `DB_EMULATE_PREPARES`. Simpan nilai rahasia di environment server; jangan unggah `.env`, password, atau ekspor database ke GitHub. Direktori publik aplikasi adalah `public/`.
+Konfigurasi produksi menggunakan `APP_ENV`, `APP_KEY`, `APP_URL`, `DATABASE_URL`, `SESSION_DRIVER=database`, dan `DB_EMULATE_PREPARES`. Simpan nilai rahasia di environment server; jangan unggah `.env`, password database, kredensial akun pribadi, atau ekspor database ke GitHub. Akun demo pada tabel di atas memang disediakan untuk akses publik. Direktori publik aplikasi adalah `public/`.
 
 Untuk menjalankan tes, gunakan database PostgreSQL khusus pengujian yang sudah dimigrasi dan diisi materi, bukan database produksi:
 
