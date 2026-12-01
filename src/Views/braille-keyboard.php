@@ -1,0 +1,6 @@
+<div id="braille-keyboard" class="braille-keyboard" tabindex="0" role="group" aria-label="Papan Braille enam titik" aria-describedby="braille-help"><p id="braille-help">Tekan bersamaan lalu lepaskan: F titik 1, D titik 2, S titik 3, J titik 4, K titik 5, L titik 6. Di layar sentuh, pilih titik lalu tekan Masukkan pola. Tanda angka: 3456.</p><div class="braille-dots"><?php foreach (
+    [1 => 'F', 4 => 'J', 2 => 'D', 5 => 'K', 3 => 'S', 6 => 'L']
+    as $dot => $key
+): ?><button type="button" data-dot="<?= $dot ?>" aria-pressed="false" aria-label="<?=
+$dot . $key
+?>, titik <?= $dot ?> tombol <?= $key ?>"><strong><?= $dot ?></strong><span><?= $key ?></span></button><?php endforeach; ?></div><div class="actions"><button type="button" class="button" id="braille-insert">Masukkan pola</button><button type="button" class="button secondary" id="braille-space">Spasi</button><button type="button" class="button secondary" id="braille-backspace">Hapus huruf terakhir</button><button type="button" class="button secondary" id="braille-clear">Bersihkan jawaban</button></div><p id="braille-status" role="status">Belum ada pola.</p><label for="braille-output">Jawaban Braille<textarea id="braille-output" readonly rows="2"></textarea></label></div>
