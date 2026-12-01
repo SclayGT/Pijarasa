@@ -4,7 +4,7 @@
 
 Enam tahap fungsi lulus pengujian HTTP terhadap PHP 8.2.0 dan PostgreSQL 16.2 lokal. PHPUnit terakhir: **11 tes, 143 assertion, lulus**. Node: **7 tes, lulus**, termasuk antrean milik akun yang berbeda serta jawaban yang tetap disimpan ketika server mengembalikan kegagalan. Pemeriksaan sintaks PHP dan JavaScript aplikasi lulus.
 
-Peluncur Windows `Start-BahasaKita.ps1 -CheckOnly -NoBrowser` lulus pada database baru dan pemakaian ulang: PostgreSQL dengan autentikasi SCRAM, migrasi, 543 item seed, halaman aplikasi di port 8088, lalu penghentian proses. Seed/katalog dijalankan pada setiap peluncuran agar ID katalog sesuai dengan database lokal. Hambatan disk penuh selama audit diselesaikan dengan membersihkan profil browser sementara pengujian; tidak menghapus berkas pengguna.
+Peluncur Windows `Start-Pijarasa.ps1 -CheckOnly -NoBrowser` lulus pada database baru dan pemakaian ulang: PostgreSQL dengan autentikasi SCRAM, migrasi, 543 item seed, halaman aplikasi di port 8088, lalu penghentian proses. Seed/katalog dijalankan pada setiap peluncuran agar ID katalog sesuai dengan database lokal. Hambatan disk penuh selama audit diselesaikan dengan membersihkan profil browser sementara pengujian; tidak menghapus berkas pengguna.
 
 Audit Lighthouse 12/axe melalui Edge pada halaman guru, tugas, orang tua, beranda, Tentang, Dampak, dan shell offline menghasilkan **aksesibilitas 100, tanpa temuan gagal**. Halaman tahap terdahulu dirinci di bawah. Audit otomatis tidak menyatakan kepatuhan WCAG penuh. Belum ada pengukuran LCP terbaru menyeluruh atau jaminan kinerja pada perangkat seluler nyata.
 

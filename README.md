@@ -130,7 +130,7 @@ Composer dan Node.js diperlukan jika ingin memasang alat pengujian. Keduanya tid
    Alternatif melalui PowerShell:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-BahasaKita.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-Pijarasa.ps1
    ```
 
 3. Buka [http://127.0.0.1:8088](http://127.0.0.1:8088). Browser biasanya terbuka otomatis.
