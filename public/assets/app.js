@@ -1,3 +1,4 @@
+import './navigation.js';
 import { saveProfile, pending, clearDevice } from './offline-store.js';
 import { synchronize } from './attempts.js';
 export const settings = JSON.parse(

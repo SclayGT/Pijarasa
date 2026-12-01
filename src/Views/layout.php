@@ -31,7 +31,11 @@
                 ? '/orang-tua'
                 : '/beranda'))
         : '/' ?>" aria-label="Pijarasa beranda"><img class="brand-icon" src="/assets/icon.svg" alt="" width="42" height="42">Pija<span>rasa</span></a>
-    <nav aria-label="Menu utama">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka menu utama" aria-expanded="false" aria-controls="main-nav" hidden>
+        <svg class="nav-toggle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="nav-icon-menu" d="M4 6h16M4 12h16M4 18h16"/><path class="nav-icon-close" d="m6 6 12 12M18 6 6 18"/></svg>
+        <span>Menu</span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Menu utama">
     <?php if (
         !$user
     ): ?><a href="/#cara-belajar">Cara belajar</a><a href="/tentang">Tentang</a>
