@@ -27,11 +27,15 @@ final class Security
             );
         }
         session_name('bahasakita');
-        $sessionPath = BASE_PATH . '/var/sessions';
-        if (!is_dir($sessionPath)) {
-            mkdir($sessionPath, 0700, true);
+        if (Env::get('SESSION_DRIVER', 'files') === 'database') {
+            session_set_save_handler(new DatabaseSessionHandler(), true);
+        } else {
+            $sessionPath = BASE_PATH . '/var/sessions';
+            if (!is_dir($sessionPath)) {
+                mkdir($sessionPath, 0700, true);
+            }
+            session_save_path($sessionPath);
         }
-        session_save_path($sessionPath);
         session_set_cookie_params([
             'lifetime' => 0,
             'path' => '/',

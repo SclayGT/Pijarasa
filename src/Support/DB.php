@@ -10,16 +10,43 @@ final class DB
 
     public static function connection(): PDO
     {
-        return self::$connection ??= new PDO(
+        return self::$connection ??= self::newConnection();
+    }
+
+    public static function newConnection(): PDO
+    {
+        $host = Env::get('DB_HOST');
+        $port = Env::get('DB_PORT', '5432');
+        $name = Env::get('DB_NAME', 'postgres');
+        $user = Env::get('DB_USER');
+        $password = Env::get('DB_PASSWORD');
+        $ssl = Env::get('DB_SSLMODE', 'require');
+        $url = Env::get('DATABASE_URL', Env::get('POSTGRES_URL'));
+        if ($url !== '') {
+            $parts = parse_url($url);
+            if (!$parts || !in_array($parts['scheme'] ?? '', ['postgres', 'postgresql'], true)
+                || empty($parts['host']) || empty($parts['path'])) {
+                throw new \RuntimeException('Konfigurasi DATABASE_URL tidak valid.');
+            }
+            $host = $parts['host'];
+            $port = (string) ($parts['port'] ?? 5432);
+            $name = rawurldecode(ltrim($parts['path'], '/'));
+            $user = rawurldecode($parts['user'] ?? '');
+            $password = rawurldecode($parts['pass'] ?? '');
+            parse_str($parts['query'] ?? '', $options);
+            $ssl = $options['sslmode'] ?? $ssl;
+        }
+        if (strpbrk($host . $name, ";\r\n") !== false || !ctype_digit($port)
+            || !in_array($ssl, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
+            throw new \RuntimeException('Konfigurasi koneksi PostgreSQL tidak valid.');
+        }
+        return new PDO(
             sprintf(
-                'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
-                Env::get('DB_HOST'),
-                Env::get('DB_PORT', '5432'),
-                Env::get('DB_NAME', 'postgres'),
-                Env::get('DB_SSLMODE', 'require'),
+                'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s;connect_timeout=8',
+                $host, $port, $name, $ssl,
             ),
-            Env::get('DB_USER'),
-            Env::get('DB_PASSWORD'),
+            $user,
+            $password,
             [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

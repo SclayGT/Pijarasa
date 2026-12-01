@@ -1,0 +1,11 @@
+.env
+.env.*
+var
+reports
+.git
+node_modules
+vendor
+.phpunit.cache
+*.zip
+*.dump
+*.log
