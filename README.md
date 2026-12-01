@@ -1,64 +1,171 @@
 # Pijarasa
 
-Web app belajar adaptif berbahasa Indonesia menggunakan PHP 8.2, PostgreSQL/PDO, JavaScript ES modules, font Lexend lokal, dan maskot Pijar dari gambar pengguna. Kode enam tahap PRD sudah diterapkan. Paket ini untuk uji coba lokal dan peninjauan materi, belum penerapan produksi.
+**Ruang untuk setiap cara belajar.**
 
-## Mencoba di Windows
+Pijarasa adalah aplikasi web pembelajaran adaptif berbahasa Indonesia untuk siswa jenjang **SD, SMP, dan SMA**. Aplikasi ini menyediakan latihan literasi, numerasi, audio, Braille, dan isyarat, dengan dukungan guru serta orang tua. Maskot **Pijar** menemani siswa melalui tampilan yang ramah dan dapat disesuaikan.
 
-Memerlukan PHP 8.2+ (tersedia melalui XAMPP pada komputer pengembangan) dan PostgreSQL lokal di `C:\Program Files\PostgreSQL`. Ekstensi PHP: `pdo_pgsql`, `mbstring`, `curl`, serta dukungan Argon2id.
+**Coba website:** [pijarasa.vercel.app](https://pijarasa.vercel.app)
 
-1. Clone repository ini atau ekstrak ZIP GitHub ke folder yang dapat ditulis.
-2. Klik dua kali `Mulai-Pijarasa.cmd`, atau buka PowerShell pada folder `bahasakita` dan jalankan `powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-BahasaKita.ps1`.
-3. Browser membuka `http://127.0.0.1:8088`. Biarkan PowerShell terbuka selama memakai aplikasi; tekan Enter untuk menghentikannya.
-4. Buka `/guru`, pilih **Daftar guru**, buat kelas, lalu tambah siswa beserta persetujuan pendamping dan kebutuhan belajarnya. Simpan PIN yang ditampilkan satu kali.
-5. Masuk sebagai siswa melalui kode kelas dan PIN. Orang tua menggunakan kode penautan yang dibuat guru pada profil siswa.
+## Latar Belakang
 
-Peluncur membuat database tersendiri di `var/local-db`, konfigurasi rahasia `.env.local`, tabel, dan materi awal. Akun demo lokal dibuat untuk guru, orang tua, dan siswa. Lihat `var/AKUN-LOKAL.md` untuk kredensial; file ini tidak disajikan ke browser. Data tetap tersedia pada pemakaian berikutnya. Jangan membagikan `.env.local` atau folder `var` karena memuat data lokal. Port 8088 dan 55448 harus tersedia. Peluncur tidak memasang PHP/PostgreSQL secara otomatis.
+Setiap siswa memiliki cara yang berbeda dalam menerima informasi, memahami petunjuk, dan menjawab pertanyaan. Penyajian materi yang hanya mengandalkan teks, suara, atau satu bentuk interaksi belum tentu nyaman bagi semua siswa.
 
-Opsi `-CheckOnly -NoBrowser` memeriksa kesiapan lalu menghentikan server. Peluncur khusus pengembangan lokal; produksi memerlukan server PHP dan HTTPS.
+Pijarasa dibuat untuk menyediakan beberapa pilihan cara belajar dalam satu aplikasi. Guru dapat menyesuaikan tampilan dan materi berdasarkan kebutuhan siswa, siswa dapat menggunakan metode latihan yang sesuai, dan orang tua dapat mengikuti perkembangan anak yang terhubung dengan akunnya.
 
-## Yang tersedia
+## Tujuan Pembuatan
 
-- Akun guru, kelas, profil siswa, penyesuaian kebutuhan gabungan, PIN, penautan perangkat sekali pakai, dan pencabutan akses.
-- Tema SD/SMP/SMA, jenjang materi terpisah, latihan umum, kamus, progres, pencatatan hasil, tugas guru, dan ringkasan orang tua yang dibatasi pada anak tertaut.
-- Latihan isyarat dengan mode mandiri. MediaPipe dan TensorFlow dihosting sendiri; adapter tersedia, tetapi model BISINDO belum disediakan.
-- Latihan audio: bacakan, ulangi, mode pelan, konfirmasi hasil pengenalan ucapan sebelum disimpan, serta jawaban tombol/papan ketik sebagai alternatif.
-- Papan Braille enam titik: huruf, angka, tanda baca dasar, koreksi, dan pencatatan hasil.
-- Materi/kamus offline setelah kunjungan online. Antrean jawaban hanya disinkronkan ketika akun siswa yang sama aktif. Profil offline berlaku 24 jam; sesudahnya masuk kembali saat online.
-- Maskot Pijar dalam beberapa pose tanpa judul/label grid, dan kontrol aksesibilitas. Gestur maskot bukan bahan ajar BISINDO.
+- Menyediakan ruang belajar yang lebih mudah diakses melalui pilihan teks, suara, tombol, dan papan Braille.
+- Mendukung latihan literasi dan numerasi sesuai jenjang SD, SMP, dan SMA.
+- Membantu guru mengelola kelas, menyesuaikan dukungan belajar, dan memantau hasil latihan siswa.
+- Melibatkan orang tua melalui ringkasan aktivitas dan perkembangan anak.
+- Memungkinkan materi yang sudah tersimpan tetap dipelajari ketika koneksi internet terputus.
 
-543 item awal berstatus `perlu_ditinjau`, dengan 10–15 item per pelajaran. Media kamus masih kosong dan ditandai jelas. Angka dampak publik berupa penanda isian, bukan statistik rekaan. Pengajar perlu meninjau materi sebelum digunakan di kelas.
+Pijarasa berfungsi sebagai pendamping pembelajaran. Catatan aktivitas dalam aplikasi membantu pemantauan, tetapi tidak menggantikan penilaian guru atau membuktikan efektivitas suatu metode belajar.
 
-## Server PHP / Supabase
+## Fitur Website
 
-1. Pasang PHP beserta ekstensi di atas. Composer dibutuhkan untuk alat pengujian; aplikasi memakai autoloader internal tanpa dependensi runtime Composer.
-2. Salin `.env.example` ke `.env`. Isi koneksi **pooler PostgreSQL Supabase** dan `APP_KEY` berupa tepat 64 karakter heksadesimal acak. Buat kunci dengan `php -r "echo bin2hex(random_bytes(32));"`. Jangan commit konfigurasi rahasia.
-3. Pada database kosong, jalankan `php bin/migrate.php` sekali, lalu `php seeds/seed.php`. Seed dapat dijalankan ulang dan membuat ulang katalog offline sesuai ID database ini.
-4. Untuk pengembangan gunakan `APP_ENV=local`, lalu `php -S 127.0.0.1:8080 -t public public/index.php`. Produksi wajib `APP_ENV=production`, HTTPS, dan document root `public/`.
-5. Pastikan pengguna server dapat menulis `var/sessions` dan `public/assets/catalog.json` saat seed dijalankan. `APP_URL` harus sesuai URL aplikasi.
+| Fitur | Penjelasan |
+| --- | --- |
+| **Akun berdasarkan peran** | Akses terpisah untuk guru, siswa, dan orang tua. Siswa masuk menggunakan kode kelas dan PIN. |
+| **Pengelolaan kelas dan siswa** | Guru membuat kelas, menambahkan siswa, mencatat persetujuan pendamping, serta mengatur profil dan kebutuhan belajar. |
+| **Pembelajaran adaptif** | Tampilan dan jenjang materi disesuaikan untuk SD, SMP, dan SMA serta pengaturan kebutuhan belajar siswa. |
+| **Materi dan latihan** | Latihan huruf, angka, kata, dan soal dilengkapi kamus serta pencatatan progres. Data awal memuat 50 pelajaran dan 543 item materi. |
+| **Latihan audio** | Petunjuk dapat dibacakan, diputar ulang, dan diperlambat. Hasil pengenalan ucapan dikonfirmasi sebelum disimpan; tersedia alternatif jawaban melalui tombol atau papan ketik. |
+| **Papan Braille digital** | Papan enam titik untuk latihan huruf, angka, dan tanda baca dasar, dengan koreksi jawaban dan pencatatan hasil. |
+| **Latihan isyarat** | Area latihan dengan kamera dan mode penilaian mandiri. Integrasi pelacakan tangan tersedia; model klasifikasi BISINDO belum dipasang. |
+| **Tugas dan progres** | Guru memberikan tugas kelas dan memantau latihan. Siswa dapat melihat progres serta materi yang perlu diulang. |
+| **Ringkasan orang tua** | Orang tua melihat ringkasan aktivitas anak yang sudah ditautkan ke akunnya. |
+| **Pengaturan aksesibilitas** | Pilihan ukuran teks, kontras, tema terang atau gelap, dan dukungan penyesuaian tampilan. |
+| **Dukungan offline** | Materi dan kamus yang tersimpan dapat dibuka setelah kunjungan online. Jawaban yang mengantre disinkronkan ketika koneksi kembali dan akun siswa yang sama aktif. |
+| **Maskot Pijar** | Maskot dengan beberapa ekspresi dan latar transparan menjadi bagian dari tampilan aplikasi. |
 
-Migrasi mengaktifkan RLS pada 17 tabel tanpa policy akses anon/authenticated. Koneksi server harus menggunakan role yang dapat melewati RLS, misalnya role postgres Supabase; otorisasi guru/orang tua/siswa dilakukan pada server. Jangan pernah memberikan kredensial ini ke browser. `DB_EMULATE_PREPARES=true` disediakan untuk kompatibilitas transaction pooler.
+## Tech Stack
 
-XAMPP: bila belum aktif di php.ini, tambahkan `-d extension=pdo_pgsql` pada setiap perintah PHP. Basis data lokal dari peluncur berbeda dari basis data yang dikonfigurasi melalui `.env`.
+| Bagian | Teknologi dan penggunaan |
+| --- | --- |
+| **Backend** | PHP 8.2+ dengan router, controller, dan view internal. Akses PostgreSQL menggunakan PDO. |
+| **Frontend** | HTML, CSS, dan JavaScript ES Modules tanpa framework frontend. |
+| **Database** | PostgreSQL; database produksi dikelola melalui Supabase. |
+| **Deployment** | Vercel Container Runtime dengan `Dockerfile.vercel`, FrankenPHP, dan Caddy. |
+| **Sesi login** | Tabel PostgreSQL `app_sessions` pada produksi, agar sesi tidak bergantung pada satu instance server. |
+| **Audio** | Web Speech API untuk sintesis suara dan pengenalan ucapan pada browser yang mendukung. |
+| **Kamera dan pelacakan tangan** | MediaPipe Hands dan TensorFlow.js sebagai dasar integrasi latihan isyarat. |
+| **Offline / PWA** | Service Worker, Cache API, IndexedDB, dan Web App Manifest. |
+| **Tipografi** | Font Lexend yang disajikan dari aset lokal. |
+| **Pengujian** | PHPUnit, Node.js test runner, dan `fake-indexeddb`. |
 
-Untuk media privat Supabase, isi `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, dan bucket sesuai `.env.example`; lihat `bin/upload-media.php`. Kunci layanan hanya berada pada server. Koneksi Supabase/Storage produksi belum diuji karena kredensial belum tersedia.
+Nama internal `BahasaKita` masih dipakai pada sebagian namespace, nama skrip, dan penyimpanan aplikasi. Nama yang ditampilkan kepada pengguna adalah **Pijarasa**.
 
-Docker: `docker build -t bahasakita .`, lalu `docker run --env-file .env -p 8080:80 bahasakita`. Jalankan migrasi/seed terhadap database tujuan sebelum penggunaan dan pastikan katalog hasil seed ikut berada dalam image. Gunakan reverse proxy HTTPS serta penyimpanan sesi yang sesuai penerapan. Dockerfile disertakan tetapi belum diuji pada Docker.
+## Cara Penggunaan
 
-Hosting Sites berbasis Worker tidak menjalankan PHP/PDO, sehingga paket ini ditujukan untuk hosting PHP atau Docker. Belum ada URL publik yang dipublikasikan.
+### Mengakses Website
 
-## Pengujian dan laporan
+Buka [https://pijarasa.vercel.app](https://pijarasa.vercel.app) melalui browser. Gunakan alamat berikut sesuai peran:
 
-`composer install` memasang PHPUnit; `npm ci` memasang dependensi tes IndexedDB. Jalankan tes dengan database PostgreSQL khusus pengujian yang sudah dimigrasi dan diseed, bukan database produksi:
+| Peran | Halaman masuk | Informasi yang diperlukan |
+| --- | --- | --- |
+| Guru | [/guru](https://pijarasa.vercel.app/guru) | Email dan kata sandi guru. |
+| Siswa | [/masuk-siswa](https://pijarasa.vercel.app/masuk-siswa) | Kode kelas dan PIN siswa. |
+| Orang tua | [/masuk](https://pijarasa.vercel.app/masuk) | Email dan kata sandi orang tua. |
 
-```text
+Akses guru dibuka langsung melalui `/guru`. Tombol masuk guru tidak ditampilkan pada halaman depan. Kredensial akun tidak dicantumkan dalam repositori publik; hubungi pengelola atau guru untuk memperoleh akses.
+
+### Untuk Guru
+
+1. Buka `/guru`, lalu masuk atau pilih **Daftar guru** untuk membuat akun.
+2. Buat kelas dan tentukan jenjangnya: SD, SMP, atau SMA.
+3. Tambahkan siswa, catat persetujuan pendamping, dan atur kebutuhan belajarnya.
+4. Simpan kode kelas serta PIN siswa yang ditampilkan, lalu berikan kepada siswa atau pendampingnya.
+5. Siapkan tugas dan pantau progres latihan melalui ruang guru.
+6. Buat kode penautan orang tua dari profil siswa bila diperlukan.
+
+### Untuk Siswa
+
+1. Buka `/masuk-siswa` dan masukkan kode kelas serta PIN dari guru.
+2. Pilih materi atau latihan yang tersedia pada beranda.
+3. Ikuti petunjuk dan gunakan metode jawaban yang sesuai, seperti tombol, suara, atau papan Braille.
+4. Sesuaikan ukuran teks, kontras, atau tema melalui pengaturan tampilan jika diperlukan.
+5. Lihat progres untuk mengetahui latihan yang sudah dikerjakan dan materi yang perlu diulang.
+
+### Untuk Orang Tua
+
+1. Masuk melalui `/masuk` menggunakan akun orang tua yang telah disediakan.
+2. Jika anak belum terhubung, gunakan kode penautan dari guru pada menu penautan anak.
+3. Buka ringkasan anak untuk melihat aktivitas dan progres belajarnya.
+
+### Menggunakan Mode Offline
+
+1. Masuk dan buka materi saat masih terhubung ke internet agar materi dapat disimpan pada perangkat.
+2. Ketika koneksi terputus, gunakan materi yang sudah tersedia secara lokal.
+3. Sambungkan kembali perangkat ke internet dengan akun siswa yang sama untuk menyinkronkan jawaban.
+
+Profil offline berlaku selama 24 jam; setelah itu siswa perlu masuk kembali saat online. Pengenalan suara dan media yang belum tersimpan tetap bergantung pada dukungan browser serta koneksi internet.
+
+## Menjalankan di Komputer Lokal
+
+### Kebutuhan
+
+- Windows dengan PowerShell untuk menggunakan peluncur yang disertakan.
+- PHP 8.2+ dengan ekstensi `pdo_pgsql`, `mbstring`, `curl`, serta dukungan Argon2id. Peluncur dapat menemukan PHP dari PATH atau instalasi XAMPP di `C:\xampp`.
+- PostgreSQL lokal yang terpasang di `C:\Program Files\PostgreSQL`.
+- Port `8088` untuk aplikasi dan `55448` untuk database tersedia.
+
+Composer dan Node.js diperlukan jika ingin memasang alat pengujian. Keduanya tidak diperlukan untuk menjalankan peluncur aplikasi biasa.
+
+### Langkah Menjalankan
+
+1. Clone repositori dan masuk ke folder proyek:
+
+   ```powershell
+   git clone https://github.com/SclayGT/Pijarasa.git
+   cd Pijarasa
+   ```
+
+2. Jalankan peluncur:
+
+   ```powershell
+   .\Mulai-Pijarasa.cmd
+   ```
+
+   Alternatif melalui PowerShell:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-BahasaKita.ps1
+   ```
+
+3. Buka [http://127.0.0.1:8088](http://127.0.0.1:8088). Browser biasanya terbuka otomatis.
+4. Lihat `var/AKUN-LOKAL.md` untuk akun demo guru, orang tua, dan siswa SD/SMP/SMA yang dibuat peluncur.
+5. Biarkan terminal terbuka selama aplikasi digunakan. Tekan Enter pada terminal peluncur untuk menghentikan server.
+
+Peluncur menyiapkan database pada `var/local-db`, konfigurasi pada `.env.local`, serta materi dan akun demo lokal. Database lokal terpisah dari database produksi di Supabase. Peluncur tidak memasang PHP atau PostgreSQL secara otomatis.
+
+## Deployment dan Pengujian
+
+Aplikasi telah diterbitkan di **Vercel**, dengan database **Supabase PostgreSQL** dan sesi login yang tersimpan di database. Halaman depan, aset maskot, login guru dan orang tua, serta login siswa SD/SMP/SMA telah diuji pada deployment produksi.
+
+Konfigurasi produksi menggunakan `APP_ENV`, `APP_KEY`, `APP_URL`, `DATABASE_URL`, `SESSION_DRIVER=database`, dan `DB_EMULATE_PREPARES`. Simpan nilai rahasia di environment server; jangan unggah `.env`, password, atau ekspor database ke GitHub. Direktori publik aplikasi adalah `public/`.
+
+Untuk menjalankan tes, gunakan database PostgreSQL khusus pengujian yang sudah dimigrasi dan diisi materi, bukan database produksi:
+
+```powershell
+composer install
+npm ci
 php -d auto_prepend_file=config/bootstrap.php vendor/bin/phpunit --no-configuration tests
-node --test tests/*.test.mjs
+npm test
 ```
 
-Lihat `VERIFICATION.md` untuk hasil, batas pengujian, dan batas pengujian. Pengujian lokal terakhir: enam tahap HTTP lulus, 11 tes PHP/143 assertion, dan 7 tes JavaScript. Audit otomatis bukan sertifikasi WCAG atau pengganti pengujian bersama pengguna.
+Lihat [VERIFICATION.md](VERIFICATION.md) untuk catatan pengujian implementasi dan keterbatasannya.
 
-Pengenalan suara bergantung pada browser/perangkat dan dapat memakai layanan pengenalan browser; penggunaan offline menyediakan suara sintetis lokal bila tersedia serta tombol/Braille. Kamera fisik, akurasi model BISINDO, pembaca layar nyata, dan seluruh ragam perangkat belum diuji. Model dua tangan/gerakan, media bahasa isyarat yang disahkan, peninjauan Braille Indonesia, serta persetujuan isi oleh pengajar masih diperlukan sebelum penggunaan kelas.
+## Status Pengembangan
 
-## Deployment Vercel
+- Materi awal masih berstatus **perlu ditinjau** dan perlu diperiksa pengajar sebelum digunakan di kelas.
+- Model pengenalan BISINDO dan media kamus isyarat belum disediakan. Mode mandiri tersedia; gestur maskot bukan rujukan bahasa isyarat.
+- Pengenalan suara bergantung pada browser dan perangkat, serta dapat menggunakan layanan penyedia browser. Pilihan jawaban alternatif tetap disediakan pada latihan yang mendukungnya.
+- Uji kamera fisik, pembaca layar, validasi materi Braille, dan evaluasi bersama siswa serta pendamping masih diperlukan. Pengujian otomatis bukan sertifikasi aksesibilitas.
+- Integrasi media privat Supabase Storage tersedia dalam kode, tetapi penyediaan dan pengujian konten medianya belum selesai.
 
-Lihat `DEPLOYMENT.md` untuk konfigurasi Container Runtime dan PostgreSQL terkelola. Konfigurasi tersedia; deployment publik dan migrasi cloud belum dijalankan.
+## Kredit Aset
+
+- **Pijar:** maskot dari aset yang disediakan pemilik proyek; penggunaan mengikuti izin pemilik aset.
+- **Lexend:** SIL Open Font License.
+- **MediaPipe Hands dan TensorFlow.js:** Apache License 2.0. Berkas lisensi disertakan bersama aset lokal.
