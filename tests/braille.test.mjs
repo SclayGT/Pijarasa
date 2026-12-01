@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {BrailleBuffer,patterns,patternHelp} from '../public/assets/braille.js';
+test('Semua huruf a-z dapat dimasukkan dengan pola standar',()=>{const b=new BrailleBuffer();for(const char of 'abcdefghijklmnopqrstuvwxyz'){b.accept(patterns[char].split('').map(Number));}assert.equal(b.text,'abcdefghijklmnopqrstuvwxyz');});
+test('Angka memerlukan tanda angka dan bertahan sepanjang bilangan',()=>{const b=new BrailleBuffer();b.accept([3,4,5,6]);b.accept([1]);b.accept([1,2]);b.accept([2,4,5]);assert.equal(b.text,'120');b.space();b.accept([1]);assert.equal(b.text,'120 a');});
+test('Tanda baca, koreksi dan pola tidak dikenal',()=>{const b=new BrailleBuffer();b.accept([1]);b.accept([2,5,6]);assert.equal(b.text,'a.');b.backspace();assert.equal(b.text,'a');assert.ok(b.accept([6]).error);b.clear();assert.equal(b.text,'');});
+test('Petunjuk angka menggunakan a-j, termasuk nol',()=>{assert.equal(patternHelp('10'),'tanda angka: 3456; 1: 1; 0: 245');});
