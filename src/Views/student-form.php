@@ -14,6 +14,14 @@ $selected = array_column($needs, 'category');
 ) ?>"><?= e($_SESSION['pair_link']) ?></a></div><?php unset(
     $_SESSION['pair_link'],
 );endif; ?>
+<?php if ($student): ?>
+<section class="panel" aria-labelledby="student-login-heading">
+    <h2 id="student-login-heading">Akses masuk siswa</h2>
+    <p>Kelas saat ini: <strong><?= e($student['class_name']) ?></strong></p>
+    <p>Kode kelas: <strong class="code"><?= e($student['join_code']) ?></strong></p>
+    <p class="hint">Gunakan kode kelas ini bersama PIN siswa untuk masuk. Jika kelas diubah, simpan profil terlebih dahulu agar kode kelas diperbarui.</p>
+</section>
+<?php endif; ?>
 <form id="student-form" method="post" action="<?= $student
     ? '/guru/siswa/' . e($student['id'])
     : '/guru/siswa/baru' ?>"><?= csrf() ?>
