@@ -12,6 +12,9 @@ final class StudentSetupController
     {
         $user = Auth::require('guru');
         $student = $id ? Student::scoped($id, $user) : null;
+        $studentPin = $student
+            ? \BahasaKita\Services\StudentPin::fromLookup($student['pin_lookup'])
+            : null;
         $classes = DB::all(
             'SELECT * FROM classes WHERE teacher_id=? ORDER BY name',
             [$user['id']],
@@ -48,6 +51,7 @@ final class StudentSetupController
             'student-form',
             compact(
                 'student',
+                'studentPin',
                 'classes',
                 'needs',
                 'overrides',
@@ -243,7 +247,7 @@ final class StudentSetupController
         $_SESSION['notice'] = $pin
             ? 'Siswa tersimpan. PIN: ' .
                 $pin .
-                '. Simpan PIN ini dengan aman; PIN hanya ditampilkan sekali.'
+                '. PIN juga dapat dilihat pada profil siswa di ruang guru.'
             : 'Perubahan profil tersimpan.';
         Http::redirect('/guru/siswa/' . $id);
     }

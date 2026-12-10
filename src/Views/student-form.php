@@ -19,6 +19,7 @@ $selected = array_column($needs, 'category');
     <h2 id="student-login-heading">Akses masuk siswa</h2>
     <p>Kelas saat ini: <strong><?= e($student['class_name']) ?></strong></p>
     <p>Kode kelas: <strong class="code"><?= e($student['join_code']) ?></strong></p>
+    <p>PIN siswa: <?php if ($studentPin !== null): ?><strong class="code"><?= e($studentPin) ?></strong><?php else: ?>Belum dapat ditampilkan.<?php endif; ?></p>
     <p class="hint">Gunakan kode kelas ini bersama PIN siswa untuk masuk. Jika kelas diubah, simpan profil terlebih dahulu agar kode kelas diperbarui.</p>
 </section>
 <?php endif; ?>
