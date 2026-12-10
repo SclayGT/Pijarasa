@@ -403,6 +403,9 @@ button.primary {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
+.home-track-grid {
+  margin-bottom: 24px;
+}
 .track-card {
   background: var(--surface);
   border: 1px solid var(--line);

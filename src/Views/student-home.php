@@ -35,7 +35,7 @@ $target = $student['level'] === 'SMA' ? 50 : $settings['items_per_round'];
 ): ?><section class="panel"><h2>Urutan kegiatan hari ini</h2><ol class="schedule"><li>Baca atau dengarkan petunjuk.</li><li>Kerjakan <?= e(
     $settings['items_per_round'],
 ) ?> kegiatan.</li><li>Lihat hasil dan pilih Selesai.</li><li>Istirahat.</li></ol></section><?php endif; ?>
-<div class="section-heading"><div><p class="eyebrow">LANGKAH BERIKUTNYA</p><h2>Jalur belajarmu</h2></div><a href="/belajar">Lihat semua kegiatan</a></div><div class="three-grid"><?php
+<div class="section-heading"><div><p class="eyebrow">LANGKAH BERIKUTNYA</p><h2>Jalur belajarmu</h2></div><a href="/belajar">Lihat semua kegiatan</a></div><div class="three-grid home-track-grid"><?php
 $tracks = [];
 foreach ($lessons as $l) {
     $tracks[$l['slug']] = $l['track_title'];
