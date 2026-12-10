@@ -1,4 +1,4 @@
-const CACHE = 'bahasakita-static-v3-display-preferences';
+const CACHE = 'bahasakita-static-v4-braille-answer';
 const CORE = [
   '/offline.html',
   '/assets/app.css',

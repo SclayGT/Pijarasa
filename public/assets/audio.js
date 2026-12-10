@@ -1,6 +1,6 @@
 import { saveAttempt } from './attempts.js';
 import { speak, settings } from './app.js';
-import { attachBraille } from './braille.js';
+import { attachBraille, resolveBrailleAnswer } from './braille.js';
 const data = JSON.parse(document.querySelector('#audio-data').textContent),
   question = document.querySelector('#audio-question'),
   context = document.querySelector('#audio-text'),
@@ -333,9 +333,14 @@ document.querySelector('#audio-typed').addEventListener('submit', (e) => {
 });
 document
   .querySelector('#audio-use-braille')
-  ?.addEventListener('click', () =>
-    submit(keyboard.buffer.text.trim().toUpperCase(), 'braille'),
-  );
+  ?.addEventListener('click', () => {
+    const answer = keyboard?.answer();
+    if (!answer) {
+      feedback.textContent = 'Susun jawaban dengan papan Braille terlebih dahulu. Pastikan pola titik dikenali.';
+      return;
+    }
+    submit(resolveBrailleAnswer(answer, currentOptions()), 'braille');
+  });
 document.addEventListener('keydown', (e) => {
   if (
     e.repeat ||

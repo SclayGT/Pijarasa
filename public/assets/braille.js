@@ -93,6 +93,18 @@ export function patternHelp(text) {
   }
   return result.join('; ');
 }
+export function resolveBrailleAnswer(text, options = []) {
+  const clean = (value) => String(value).trim().toLocaleLowerCase('id').replace(/\s+/g, ' ');
+  const answer = clean(text);
+  const matches = options.filter((option) => {
+    const label = clean(option.label);
+    const value = clean(option.value);
+    const withoutPrefix = label.startsWith(value + '.') || label.startsWith(value + ')')
+      ? label.slice(value.length + 1).trim() : label;
+    return answer === value || answer === label || answer === withoutPrefix;
+  });
+  return matches.length === 1 ? matches[0].value : text.trim();
+}
 export function attachBraille(speak) {
   const root = document.querySelector('#braille-keyboard');
   if (!root) return null;
@@ -118,6 +130,7 @@ export function attachBraille(speak) {
     speak?.(status.textContent);
     selected.clear();
     render();
+    return !result.error;
   }
   root.querySelectorAll('[data-dot]').forEach((button) =>
     button.addEventListener('click', () => {
@@ -180,6 +193,14 @@ export function attachBraille(speak) {
   });
   return {
     buffer,
+    answer() {
+      if (pressed.size) {
+        status.textContent = 'Lepaskan tombol titik sebelum memeriksa jawaban.';
+        return null;
+      }
+      if (selected.size && !commit([...selected])) return null;
+      return buffer.text.trim();
+    },
     clear() {
       buffer.clear();
       selected.clear();

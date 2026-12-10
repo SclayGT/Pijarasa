@@ -35,7 +35,8 @@ function draw() {
 }
 check.addEventListener('click', async () => {
   if (busy) return;
-  if (!keyboard.buffer.text) {
+  const answer = keyboard.answer();
+  if (!answer) {
     feedback.textContent =
       'Susun jawaban dengan papan Braille terlebih dahulu.';
     return;
@@ -49,7 +50,7 @@ check.addEventListener('click', async () => {
         student_id: data.student_id,
         item_id: data.items[index].id,
         method: 'braille',
-        answer: keyboard.buffer.text.trim(),
+        answer,
         seconds: Math.round((Date.now() - started) / 1000),
       },
       data.items[index],

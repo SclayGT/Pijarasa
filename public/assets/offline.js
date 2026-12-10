@@ -1,6 +1,6 @@
 import { getProfile, enqueue, pending } from './offline-store.js';
 import { synchronize } from './attempts.js';
-import { attachBraille, patternHelp } from './braille.js';
+import { attachBraille, patternHelp, resolveBrailleAnswer } from './braille.js';
 const status = document.querySelector('#offline-status');
 let profile,
   catalog,
@@ -200,7 +200,14 @@ document
   .addEventListener('click', () => answer('', 'manual', false));
 document
   .querySelector('#offline-check-braille')
-  .addEventListener('click', () => answer(keyboard.buffer.text, 'braille'));
+  .addEventListener('click', () => {
+    const value = keyboard.answer();
+    if (!value) {
+      document.querySelector('#offline-feedback').textContent = 'Susun jawaban dengan papan Braille terlebih dahulu. Pastikan pola titik dikenali.';
+      return;
+    }
+    answer(resolveBrailleAnswer(value, JSON.parse(items[index].options || '[]')), 'braille');
+  });
 document.querySelector('#offline-next').addEventListener('click', () => {
   index++;
   draw();
