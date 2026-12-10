@@ -42,6 +42,7 @@ async function initialize() {
       audio: settings.audio_mode,
       focus: String(settings.focus_mode),
     });
+    window.PijarasaDisplay?.apply(profile.display_scope);
     for (const lesson of lessons) {
       const option = document.createElement('option');
       option.value = lesson.id;

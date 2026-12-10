@@ -1,7 +1,8 @@
-const CACHE = 'bahasakita-static-v2-pijarasa';
+const CACHE = 'bahasakita-static-v3-display-preferences';
 const CORE = [
   '/offline.html',
   '/assets/app.css',
+  '/assets/display-preferences.js',
   '/assets/offline.js',
   '/assets/offline-store.js',
   '/assets/attempts.js',

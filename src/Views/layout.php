@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-level="<?= e($level) ?>" data-contrast="<?= e(
+<html lang="id" data-display-scope="<?= e($displayScope) ?>" data-level="<?= e($level) ?>" data-contrast="<?= e(
     $settings['contrast'] ?? 'normal',
 ) ?>" data-text-scale="<?= e(
     $settings['text_scale'] ?? 'normal',
@@ -17,6 +17,7 @@
     ) ?>">
     <meta name="description" content="Pijarasa, ruang belajar yang menyesuaikan kebutuhanmu.">
     <title><?= e($title) ?> · Pijarasa</title>
+    <script src="/assets/display-preferences.js"></script>
     <link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/app.css"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.webmanifest">
     <script type="module" src="/assets/app.js"></script>

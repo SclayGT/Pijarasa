@@ -66,6 +66,9 @@ for (const [id, attr] of [
     (id === 'color-mode' ? 'light' : 'normal');
   select.addEventListener('change', () => {
     document.documentElement.dataset[attr] = select.value;
+    if (!window.PijarasaDisplay?.save(attr, select.value)) {
+      announce('Pilihan diterapkan, tetapi browser tidak mengizinkan penyimpanan tampilan.');
+    }
   });
 }
 const narratedLinks = new Set();

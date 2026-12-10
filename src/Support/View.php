@@ -19,10 +19,14 @@ final class View
         }
         $level = strtolower($student['level'] ?? 'SD');
         $settings = $settings ?? [];
+        $displayScope = $user
+            ? Security::hash('display-preferences:' . $user['id'])
+            : 'guest';
         $offlineProfile = null;
         if ($user && $user['role'] === 'siswa' && isset($student)) {
             $offlineProfile = [
                 'student_id' => $student['id'],
+                'display_scope' => $displayScope,
                 'level' => $student['level'],
                 'content_level' => $student['content_level'],
                 'settings' => $settings,
