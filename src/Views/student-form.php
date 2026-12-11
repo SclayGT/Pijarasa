@@ -1,5 +1,6 @@
 <?php use BahasaKita\Services\AdaptationResolver;
 $selected = array_column($needs, 'category');
+$visionType = current(array_filter($needs, fn($need) => $need['category'] === 'tunanetra'))['vision_type'] ?? '';
 ?>
 <div class="page-heading"><div><p class="eyebrow">RUANG GURU</p><h1><?= e(
     $title,
@@ -58,13 +59,7 @@ $class['id']
     $key,
 ) ?>" <?= in_array($key, $selected, true) ? 'checked' : '' ?>><?= e(
     $label,
-) ?></label><?php endforeach; ?></div></fieldset><div class="form-grid"><label>Penglihatan (untuk pilihan Tunanetra)<select name="vision_type"><option value="total">Buta total</option><option value="low" <?= in_array(
-    'low',
-    array_column($needs, 'vision_type'),
-    true,
-)
-    ? 'selected'
-    : '' ?>>Low vision</option></select></label><label>Catatan untuk pilihan Lainnya<textarea name="note" maxlength="500"><?= e(
+) ?></label><?php endforeach; ?></div></fieldset><div class="form-grid"><label>Penglihatan (opsional, untuk pilihan Tunanetra)<select name="vision_type" aria-describedby="vision-help"><option value="" <?= $visionType === '' ? 'selected' : '' ?>>Belum ditentukan</option><option value="total" <?= $visionType === 'total' ? 'selected' : '' ?>>Buta total</option><option value="low" <?= $visionType === 'low' ? 'selected' : '' ?>>Low vision</option></select><small id="vision-help">Boleh dikosongkan meskipun Tunanetra dipilih. Dukungan belajar tetap dapat diatur sesuai kebutuhan.</small></label><label>Catatan untuk pilihan Lainnya<textarea name="note" maxlength="500"><?= e(
     current(array_filter($needs, fn($n) => $n['category'] === 'lainnya'))[
         'note'
     ] ?? '',

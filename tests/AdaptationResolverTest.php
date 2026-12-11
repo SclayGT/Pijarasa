@@ -5,6 +5,16 @@ use PHPUnit\Framework\TestCase;
 
 final class AdaptationResolverTest extends TestCase
 {
+    public function testUnspecifiedVisionDoesNotAssumeTotalBlindness(): void
+    {
+        $resolver = new AdaptationResolver();
+        foreach ([['category' => 'tunanetra'], ['category' => 'tunanetra', 'vision_type' => null]] as $need) {
+            self::assertSame($resolver->resolve('SD', []), $resolver->resolve('SD', [$need]));
+            self::assertTrue($resolver->resolve('SD', [$need], ['braille_enabled' => true])['braille_enabled']);
+        }
+        self::assertSame('full', $resolver->resolve('SD', [['category' => 'tunanetra', 'vision_type' => 'total']])['audio_mode']);
+    }
+
     public function testMultipleNeedsAreOrderIndependentAndKeepAccessFloors(): void
     {
         $resolver = new AdaptationResolver();

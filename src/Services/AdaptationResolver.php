@@ -77,20 +77,20 @@ final class AdaptationResolver
         foreach ($needs as $need) {
             $category = is_array($need) ? $need['category'] : $need;
             $vision = is_array($need)
-                ? $need['vision_type'] ?? 'total'
-                : 'total';
+                ? $need['vision_type'] ?? null
+                : null;
             $preset = match ($category) {
                 'tunarungu' => [
                     'show_captions' => true,
                     'camera_practice' => true,
                 ],
-                'tunanetra' => $vision === 'low'
-                    ? [
+                'tunanetra' => match ($vision) {
+                    'low' => [
                         'text_scale' => 'xl',
                         'contrast' => 'max',
                         'read_aloud' => true,
-                    ]
-                    : [
+                    ],
+                    'total' => [
                         'audio_mode' => 'full',
                         'voice_answer' => 'push',
                         'voice_guide' => true,
@@ -99,6 +99,8 @@ final class AdaptationResolver
                         'contrast' => 'max',
                         'menu_max_items' => 5,
                     ],
+                    default => [],
+                },
                 'disleksia' => [
                     'font_family' => 'dyslexia',
                     'read_aloud' => true,

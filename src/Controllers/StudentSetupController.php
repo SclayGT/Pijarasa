@@ -78,6 +78,7 @@ final class StudentSetupController
             Http::abort(422, 'Pilihan kebutuhan tidak valid.');
         }
         $needs = [];
+        $vision = Http::input('vision_type');
         foreach (array_unique($selected) as $category) {
             if (
                 !is_string($category) ||
@@ -88,10 +89,8 @@ final class StudentSetupController
             $needs[] = [
                 'category' => $category,
                 'vision_type' =>
-                    $category === 'tunanetra'
-                        ? (Http::input('vision_type') === 'low'
-                            ? 'low'
-                            : 'total')
+                    $category === 'tunanetra' && in_array($vision, ['low', 'total'], true)
+                        ? $vision
                         : null,
                 'note' =>
                     $category === 'lainnya' ? Http::input('note', 500) : null,
